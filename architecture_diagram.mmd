@@ -1,0 +1,37 @@
+flowchart LR
+  subgraph "Flutter Application (Client UI)"
+    direction LR
+    Home["Home Screen"]
+    Deck["Deck Editor Screen"]
+    Study["Study Screen"]
+    Stats["Stats Screen"]
+  end
+
+  subgraph "State Management"
+    direction TB
+    State["State Provider"]
+    Validate["State Validation"]
+    Notify["Notify UI"]
+    State --> Validate --> Notify
+  end
+
+  subgraph "Data & Services Layer"
+    direction LR
+    Models["Models / Data Structures"]
+    Services["Services"]
+  end
+
+  subgraph "Persistence (Local Storage)"
+    direction LR
+    SharedPrefs["SharedPreferences"]
+  end
+
+  Home --- State
+  Deck --- State
+  Study --- State
+  Stats --- State
+
+  State --> Models
+  State --> Services
+  Services --> SharedPrefs
+  Models --> Services
